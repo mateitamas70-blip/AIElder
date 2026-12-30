@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIElder</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f7fb;color:#252039;font-family:Arial,sans-serif}
+main{max-width:700px;margin:auto;padding:22px 18px 90px}
+.logo{background:#7650bd;color:white;padding:12px;border-radius:13px;font-size:23px;font-weight:bold;display:inline-block}
+h1{font-size:32px}
+p{color:#777287;line-height:1.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:white;border:1px solid #eeeaf4;border-radius:15px;padding:18px;text-align:left;font-size:16px}
+.tile span{display:block;font-size:27px;margin-bottom:12px}
+.sos{width:100%;padding:18px;background:#a93448;color:white;border:0;border-radius:15px;font-weight:bold;font-size:16px;margin:20px 0}
+.card{background:white;padding:18px;border-radius:15px;margin-top:20px}
+textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:15px}
+button{cursor:pointer}
+.send{width:100%;padding:14px;background:#7650bd;color:white;border:0;border-radius:10px;margin-top:10px;font-weight:bold}
+</style>
+</head>
+<body>
+<main>
+<div class="logo">AIElder</div>
+<p>Sprijin, aproape de tine.</p>
+<h1>Cu ce te putem ajuta astăzi?</h1>
+
+<button class="sos" onclick="alert('Demonstrație: pentru urgențe reale sună la 112.')">
+🆘 AM NEVOIE DE AJUTOR
+</button>
+
+<h2>Servicii</h2>
+<div class="grid">
+<button class="tile" onclick="alert('Modul farmacie în pregătire')"><span>💊</span>Farmacie</button>
+<button class="tile" onclick="alert('Modul cumpărături în pregătire')"><span>🛒</span>Cumpărături</button>
+<button class="tile" onclick="alert('Modul mâncare în pregătire')"><span>🍲</span>Mâncare</button>
+<button class="tile" onclick="alert('Modul îngrijire în pregătire')"><span>❤️</span>Îngrijire</button>
+<button class="tile" onclick="alert('Modul transport în pregătire')"><span>🚗</span>Transport</button>
+<button class="tile" onclick="alert('Modul ajutor casnic în pregătire')"><span>🏠</span>Ajutor casnic</button>
+</div>
+
+<div class="card">
+<h2>Cere ajutor</h2>
+<p>Scrie ce ai nevoie:</p>
+<textarea id="request" rows="3" placeholder="Am nevoie de..."></textarea>
+<button class="send" onclick="sendRequest()">Trimite cererea</button>
+<p id="result"></p>
+</div>
+</main>
+<script>
+function sendRequest(){
+const value=document.getElementById('request').value.trim();
+if(!value)return;
+document.getElementById('result').textContent='Cerere demonstrativă salvată local: '+value;
+document.getElementById('request').value='';
+}
+</script>
+</body>
+</html>
